@@ -21,6 +21,8 @@ IMU_PROJECT="imu"
 
 LIDAR_PROJECT="lidar"
 
+RADAR_PROJECT="radar"
+
 # Build Functions
 
 run_rpi()
@@ -92,18 +94,49 @@ run_cameras()
     sleep 15s
 }
 
+run_radar()
+{
+    echo "RUNNING RADAR..."
+
+    (
+        sudo ip link set can1 type can bitrate 500000
+        sudo ip link set can1 up
+    )
+
+    gnome-terminal --title="RADAR CAN DRIVER" -- bash -c \
+        "cd little-blue/jetson/radar ; source /opt/ros/iron/setup.bash ; source install/setup.bash ; ros2 run mrr1_can_driver can_rx ; exec bash"
+
+    gnome-terminal --title="RADAR" -- bash -c \
+        "cd little-blue/jetson/radar ; source /opt/ros/iron/setup.bash ; source install/setup.bash ; ros2 run mrr1_can_driver visualize ; exec bash"
+
+    if test "${RVIZ_ENABLED}" == "1"
+    then
+        (
+            source /opt/ros/iron/setup.bash
+            rviz2 </dev/null &>/dev/null &
+        )
+    fi
+
+    echo "Allowing ${RADAR_PROJECT} to start up (5s)..."
+    sleep 5s
+}
+
 # Script
 
 projects="$@"
 if test $# -eq 0
 then
     RVIZ_ENABLED=0
+
+    # Radar not included as it's not set up on Little Blue.
     projects=(${RPI_PROJECT} ${GPS_PROJECT} ${IMU_PROJECT} ${CAMERAS_PROJECT_1} ${LIDAR_PROJECT} ${AUTONOMY_PROJECT_1})
 elif test $# -eq 1
 then
     if test "$1" == "${RVIZ}"
     then
         RVIZ_ENABLED=1
+        
+        # Radar not included as it's not set up on Little Blue.
         projects=(${RPI_PROJECT} ${GPS_PROJECT} ${IMU_PROJECT} ${CAMERAS_PROJECT_1} ${LIDAR_PROJECT} ${AUTONOMY_PROJECT_1})
     fi
 fi
@@ -136,6 +169,9 @@ do
     elif test "${var}" == "${LIDAR_PROJECT}"
     then
         run_lidar
+    elif test "${var}" == "${RADAR_PROJECT}"
+    then
+        run_radar
     elif test "${var}" == "${RVIZ}"
     then
         :
@@ -151,6 +187,7 @@ do
         echo -e "\t ${GPS_PROJECT}"
         echo -e "\t ${IMU_PROJECT}"
         echo -e "\t ${LIDAR_PROJECT}"
+        echo -e "\t ${RADAR_PROJECT}"
         exit 0;
     else
         echo "unknown project \"${var}\""

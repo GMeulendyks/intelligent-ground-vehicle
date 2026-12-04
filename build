@@ -18,6 +18,8 @@ IMU_PROJECT="imu"
 
 LIDAR_PROJECT="lidar"
 
+RADAR_PROJECT="radar"
+
 FAILED=""
 
 # Build Functions
@@ -124,11 +126,27 @@ build_lidar()
     fi
 }
 
+build_radar()
+{
+    (
+        echo "BUILDING RADAR..."
+        cd little-blue/jetson/radar
+        source /opt/ros/iron/setup.bash
+        colcon build --symlink-install
+    )
+
+    if [ $? -ne 0 ];
+    then
+        FAILED+=" ${RADAR_PROJECT}"
+    fi
+}
+
 # Script
 
 projects="$@"
 if test $# -eq 0
 then
+    # Radar not included as it's not set up on Little Blue.
     projects=(${RPI_PROJECT} ${AUTONOMY_PROJECT_1} ${CAMERAS_PROJECT_1} ${GPS_PROJECT} ${IMU_PROJECT} ${LIDAR_PROJECT})
 fi
 
@@ -153,6 +171,9 @@ do
     elif test "${var}" == "${LIDAR_PROJECT}"
     then
         build_lidar
+    elif test "${var}" == "${RADAR_PROJECT}"
+    then
+        build_radar
     elif test "${var}" == "${HELP}"
     then
         echo "THIS SCRIPT BUILDS PROJECTS."
@@ -163,6 +184,7 @@ do
         echo -e "\t ${GPS_PROJECT}"
         echo -e "\t ${IMU_PROJECT}"
         echo -e "\t ${LIDAR_PROJECT}"
+        echo -e "\t ${RADAR_PROJECT}"
         exit 0
     else
         echo "unknown project \"${var}\""

@@ -10,12 +10,11 @@
 &emsp;[IMU](#imu)<br/>
 &emsp;[Gamepad](#gamepad)<br/>
 &emsp;[LIDAR](#lidar)<br/>
+&emsp;[RADAR](#radar)<br/>
 &emsp;[Network Hub](#network-hub)<br/>
 &emsp;[Power Inverter](#power-inverter)<br/>
 &emsp;[Motor Driver](#motor-driver)<br/>
 &emsp;[DC Step Converter](#dc-step-converter)<br/>
-&emsp;[Docker Container ubuntu_ros2_iron r11](#docker-container-ubuntu_ros2_iron-r11)<br/>
-&emsp;[Docker Container ubuntu_ros2_iron r6](#docker-container-ubuntu_ros2_iron-r6)<br/>
 
 <br/>
 <br/>
@@ -158,6 +157,22 @@ This page contains documentation on each of Little Blue's components.
 | SDK Interface      | [Available Here](https://bucket-download.slamtec.com/6957283725b66750890024d1f0d12940fa079e06/LR002_SLAMTEC_rplidar_sdk_v2.0_en.pdf)           |
 | Interfaces         | TTL UART                                                                                                                                       |
 | Range              | 70% Reflectivity = 12m, 10% Reflectivity = 6m                                                                                                  |
+
+<br/>
+<br/>
+
+## RADAR
+
+**Purpose:** Uses radio waves to determine distance, direction, and radial velocity of objects relative to Little Blue.
+**Note:** CURRENTLY NOT IN USE OR ATTACHED TO LITTLE BLUE.
+
+**Properties:**
+| Property           | Value                                                                                                                                          |
+| :----------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model              | Delphi Medium Range Radar (MRR)                                                                                                                |
+| Data Sheet         | [Available Here](https://autonomoustuff.com/-/media/Images/Hexagon/Hexagon-Core/autonomousstuff/pdf/aptiv-mrr-datasheet.ashx)                  |
+| Interfaces         | CAN                                                                                                                                            |
+| Range              | 1m - 40m                                                                                                                                       |
 
 <br/>
 <br/>
