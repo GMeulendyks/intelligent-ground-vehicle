@@ -26,9 +26,9 @@ LIDAR_PROJECT="lidar"
 run_rpi()
 {
     echo "UPLOADING TO RPI..."
-    (
+    #(
         #scp -r little-blue/rpi/ littleblue@192.168.215.201:/home/littleblue/
-    )
+    #)
 
     echo "RUNNING RPI..."
     gnome-terminal --title="RPI" -- bash -c \
