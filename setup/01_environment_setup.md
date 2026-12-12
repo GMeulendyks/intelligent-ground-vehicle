@@ -62,6 +62,7 @@ sudo apt install -y \
   docker-buildx \
   docker-cli \
   clang \
+  clang-format \
   libasio-dev \
   linux-modules-extra-$(uname -r)
 ```
